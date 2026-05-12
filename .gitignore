@@ -17,6 +17,10 @@
 *.svd
 *.pdb
 *.mdb
+Game/.plastic/
+Game/.vsconfig
+Game/*.slnx
+Game/ignore.conf
 
 .DS_Store
 Thumbs.db
