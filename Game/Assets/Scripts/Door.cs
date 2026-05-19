@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.UI;
 
-public class Door : MonoBehaviour, IActivatable
+public class Door : MonoBehaviour, IToggleable
 {
     private Collider2D doorCollider;
     private SpriteRenderer spriteRenderer;
@@ -11,11 +10,15 @@ public class Door : MonoBehaviour, IActivatable
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
     
-    public void SetActivated(bool activated)
+    public void OnTurnOn()
     {
-        //activated = open = collider/sprite off
-        doorCollider.enabled = !activated;   // true = open = collider OFF
-        spriteRenderer.enabled = !activated;
-    }   
-   
+        doorCollider.enabled = false;
+        spriteRenderer.enabled = false;
+    }
+
+    public void OnTurnOff()
+    {
+        doorCollider.enabled = true;
+        spriteRenderer.enabled = true;
+    }
 }

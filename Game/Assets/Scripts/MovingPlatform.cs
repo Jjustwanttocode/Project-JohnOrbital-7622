@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MovingPlatform : MonoBehaviour, IActivatable
+public class MovingPlatform : MonoBehaviour, IToggleable
 {
     public Transform pointA;
     public Transform pointB;
@@ -35,11 +35,6 @@ public class MovingPlatform : MonoBehaviour, IActivatable
         }
     }
 
-    public void SetActivated(bool activated)
-    {
-        isMoving = activated;
-    }
-
     /* This preceding code, is to ensure character player STAYS on the platform
      * and does not fall off (hopefully) or need to move/balance on the platform
      * might need to optimize later
@@ -60,6 +55,7 @@ public class MovingPlatform : MonoBehaviour, IActivatable
         lastPosition = transform.position;
     }
 
+    //mvmt for player on the platform
     public void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
@@ -72,6 +68,7 @@ public class MovingPlatform : MonoBehaviour, IActivatable
         }
     }
 
+    //mvmt for player on the platform
     public void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
@@ -82,5 +79,14 @@ public class MovingPlatform : MonoBehaviour, IActivatable
                 playersOnPlatform.Remove(rb);
             }
         }
+    }
+    public void OnTurnOn()
+    {
+        isMoving = true;
+    }
+
+    public void OnTurnOff()
+    {
+        isMoving = false;
     }
 }

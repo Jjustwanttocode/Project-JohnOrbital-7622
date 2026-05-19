@@ -2,23 +2,19 @@ using UnityEngine;
 
 public class PressurePlate : MonoBehaviour
 {
-    public MonoBehaviour[] targets;
+    public ActivationTracker[] targets;
     private int playersOnPP = 0;
 
-    public void NotifyTargets(bool activated)
+    void NotifyTargets(bool activated)
     {
-        /* This is an optimization of
-        {
-            IActivatable target = t as IActivatable;
-            if (target != null)
-            {
-                target.SetActivated(isActivated);
-            }
-        }
-        */
         foreach (var t in targets)
         {
-            (t as IActivatable)?.SetActivated(activated);
+            if (t != null)
+            {
+                ActivationTracker tracker = t.GetComponent<ActivationTracker>();
+                if (tracker != null)
+                    tracker.SetActivated(activated);
+            }
         }
     }
     public void OnTriggerEnter2D(Collider2D other)

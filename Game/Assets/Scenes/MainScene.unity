@@ -1138,7 +1138,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PressurePlate
   targets:
   - {fileID: 2132582648}
-  - {fileID: 2086477656}
 --- !u!61 &1705938535
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1316,6 +1315,7 @@ GameObject:
   - component: {fileID: 2086477658}
   - component: {fileID: 2086477657}
   - component: {fileID: 2086477656}
+  - component: {fileID: 2086477660}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -1455,6 +1455,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2086477660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2086477655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97e3ce5ea89efc547bda1ca84933891f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActivationTracker
 --- !u!1 &2095351958
 GameObject:
   m_ObjectHideFlags: 0
@@ -1658,6 +1670,7 @@ GameObject:
   - component: {fileID: 2132582650}
   - component: {fileID: 2132582649}
   - component: {fileID: 2132582648}
+  - component: {fileID: 2132582652}
   m_Layer: 0
   m_Name: MovingPlatform
   m_TagString: Untagged
@@ -1800,6 +1813,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2132582652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132582647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97e3ce5ea89efc547bda1ca84933891f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActivationTracker
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

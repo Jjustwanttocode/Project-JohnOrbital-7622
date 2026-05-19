@@ -10,10 +10,11 @@ public class Lever : MonoBehaviour
         isActivated = !isActivated;
         foreach (var t in targets)
         {
-            IActivatable target = t as IActivatable;
-            if (target != null)
+            if (t != null)
             {
-                target.SetActivated(isActivated);
+                ActivationTracker tracker = t.GetComponent<ActivationTracker>();
+                if (tracker != null)
+                    tracker.SetActivated(isActivated);
             }
         }
     }
