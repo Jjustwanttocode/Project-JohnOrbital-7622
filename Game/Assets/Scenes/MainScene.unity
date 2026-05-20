@@ -599,7 +599,7 @@ GameObject:
   - component: {fileID: 648992867}
   - component: {fileID: 648992866}
   - component: {fileID: 648992865}
-  - component: {fileID: 648992864}
+  - component: {fileID: 648992869}
   m_Layer: 0
   m_Name: Player2
   m_TagString: Player
@@ -607,29 +607,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &648992864
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 648992863}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f989035c32469db44993eabf8036213f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player
-  moveSpeed: 5
-  jumpForce: 10
-  leftKey: 276
-  rightKey: 275
-  jumpKey: 273
-  interactKey: 44
-  groundCheck: {fileID: 335583268}
-  groundCheckRadius: 0.1
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!61 &648992865
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -778,6 +755,32 @@ Transform:
   - {fileID: 335583268}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &648992869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648992863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12c6700dae7c3e6489aff55b2d5d0974, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Myst
+  moveSpeed: 5
+  jumpForce: 5
+  leftKey: 276
+  rightKey: 275
+  jumpKey: 273
+  interactKey: 44
+  groundCheck: {fileID: 335583268}
+  groundCheckRadius: 0.1
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  steamDuration: 3.3
+  floatGravityScale: -0.4
+  brakeForce: 4
 --- !u!1 &1523530753
 GameObject:
   m_ObjectHideFlags: 0
@@ -1137,7 +1140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PressurePlate
   targets:
-  - {fileID: 2132582648}
+  - {fileID: 2132582652}
 --- !u!61 &1705938535
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1644,11 +1647,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2095351958}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f989035c32469db44993eabf8036213f, type: 3}
+  m_Script: {fileID: 11500000, guid: 3aed1f1aca56d494a8675036103402f1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player
+  m_EditorClassIdentifier: Assembly-CSharp::Amber
   moveSpeed: 5
-  jumpForce: 10
+  jumpForce: 5
   leftKey: 97
   rightKey: 100
   jumpKey: 32
@@ -1658,6 +1661,8 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  interactRange: 1
+  myst: {fileID: 648992869}
 --- !u!1 &2132582647
 GameObject:
   m_ObjectHideFlags: 0
