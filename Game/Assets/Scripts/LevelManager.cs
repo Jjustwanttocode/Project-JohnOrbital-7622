@@ -1,0 +1,104 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+//replacing ActivationTracker longrun wise
+public class LevelManager : MonoBehaviour
+{
+    //didnt know C# can do this not like Java, like a struct?
+    public static LevelManager Instance
+    {
+        get;
+        private set;
+    }
+
+    [Header("Players")]
+    public PlayerHealth player1HP;
+    public PlayerHealth player2HP;
+
+    [Header("Spawn Points")]
+    public Transform[] spawnPoints;
+    private int currentCheckpointIndex = 0;
+
+    private bool isGameOver = false;
+
+    private Dictionary<IToggleable, int> activationCounts = new Dictionary<IToggleable, int>();
+
+    public void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
+
+    public void NotifyActivation(IToggleable target, bool activated)
+    {
+        if (!activationCounts.ContainsKey(target))
+        {
+            activationCounts[target] = 0;
+        }
+
+        if (activated)
+        {
+            activationCounts[target]++;
+
+            if (activationCounts[target] == 1)
+            {
+                if (target != null)
+                {
+                    target.OnTurnOn();
+                }
+            }
+        } 
+        else
+        {
+            activationCounts[target] = Mathf.Max(0, activationCounts[target] - 1);
+
+            if (activationCounts[target] == 0)
+            {
+                if (target != null)
+                {
+                    target.OnTurnOff();
+                }    
+            }
+        }
+    }
+
+    public void OnPlayerDied()
+    {
+        if (isGameOver)
+        {
+            return;
+        }
+
+        isGameOver = true;
+        StartCoroutine(RespawnSequence());
+    }
+
+    private IEnumerator RespawnSequence()
+    {
+        // wait for death animation + respawn delay
+        yield return new WaitForSeconds(0.4f + 1.0f);
+
+        Vector3 spawnPos = spawnPoints[currentCheckpointIndex].position;
+
+        StartCoroutine(player1HP.Respawn(spawnPos - new Vector3(1f, 0f, 0f)));
+        StartCoroutine(player2HP.Respawn(spawnPos));
+        isGameOver = false;
+    }
+
+    public void ActivateCheckpoints(int index)
+    {
+        if (index > currentCheckpointIndex)
+        {
+            currentCheckpointIndex = index;
+        }
+    }
+
+    public bool AreAllPlayersAlive()
+    {
+        return !player1HP.isDead && !player2HP.isDead;
+    }
+}

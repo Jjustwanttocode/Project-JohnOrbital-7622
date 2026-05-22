@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PressurePlate : MonoBehaviour
 {
-    public ActivationTracker[] targets;
+    public MonoBehaviour[] targets;
     private int playersOnPP = 0;
 
     void NotifyTargets(bool activated)
@@ -11,9 +11,11 @@ public class PressurePlate : MonoBehaviour
         {
             if (t != null)
             {
-                ActivationTracker tracker = t.GetComponent<ActivationTracker>();
+                IToggleable tracker = t.GetComponent<IToggleable>();
                 if (tracker != null)
-                    tracker.SetActivated(activated);
+                {
+                    LevelManager.Instance.NotifyActivation(tracker, activated);
+                }
             }
         }
     }

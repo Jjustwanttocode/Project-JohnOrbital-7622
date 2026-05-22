@@ -90,6 +90,13 @@ public class PlayerBase : MonoBehaviour
             {
                 lever.OnInteract();
             }
+
+            ExitPortal portal = hit.GetComponent<ExitPortal>();
+            if (portal != null)
+            {
+                portal.TryEnterPortal();
+                return;
+            }
         }
     }
 

@@ -12,9 +12,9 @@ public class Lever : MonoBehaviour
         {
             if (t != null)
             {
-                ActivationTracker tracker = t.GetComponent<ActivationTracker>();
+                IToggleable tracker = t.GetComponent<IToggleable>();
                 if (tracker != null)
-                    tracker.SetActivated(isActivated);
+                    LevelManager.Instance.NotifyActivation(tracker, isActivated);
             }
         }
     }

@@ -8,6 +8,12 @@ public class Amber : PlayerBase
 
     protected override void OnInteractPressed()
     {
+        base.OnInteractPressed();
+
+        //need to check again, because idw to change OnInteract to a boolean for defensive coding
+        Collider2D hit = Physics2D.OverlapCircle(transform.position, 0.5f, LayerMask.GetMask("Interactable"));
+        if (hit != null) return;
+
         if (myst != null)
         {
             float dist = Vector2.Distance(transform.position, myst.transform.position);
@@ -18,7 +24,5 @@ public class Amber : PlayerBase
                 return;
             }
         }
-
-        base.OnInteractPressed();
     }
 }
