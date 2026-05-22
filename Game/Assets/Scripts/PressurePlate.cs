@@ -24,7 +24,7 @@ public class PressurePlate : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playersOnPP++;
-            if (playersOnPP > 0)
+            if (playersOnPP == 1)
             {
                 NotifyTargets(true);
             }
