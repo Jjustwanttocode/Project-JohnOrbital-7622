@@ -84,7 +84,7 @@ public class LevelManager : MonoBehaviour
 
         Vector3 spawnPos = spawnPoints[currentCheckpointIndex].position;
 
-        StartCoroutine(player1HP.Respawn(spawnPos - new Vector3(1f, 0f, 0f)));
+        StartCoroutine(player1HP.Respawn(spawnPos - new Vector3(5f, 5f, 5f)));
         StartCoroutine(player2HP.Respawn(spawnPos));
         isGameOver = false;
     }

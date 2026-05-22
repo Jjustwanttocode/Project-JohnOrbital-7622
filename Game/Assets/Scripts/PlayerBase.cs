@@ -6,8 +6,8 @@ public class PlayerBase : MonoBehaviour
     [Header("Movement")]
     public float moveSpeed = 5f;
     public float jumpForce = 5f;
-    private Vector3 faceLeft = new Vector3(-1f, 1f, 1f);
-    private Vector3 faceRight = new Vector3(1f, 1f, 1f);
+    private Vector3 faceLeft = new Vector3(-5f, 5f, 5f);
+    private Vector3 faceRight = new Vector3(5f, 5f, 5f);
 
     //keycodes for two player
     [Header("Input")]
@@ -24,6 +24,7 @@ public class PlayerBase : MonoBehaviour
     public LayerMask groundLayer;
 
     protected Rigidbody2D rb;
+    protected Animator anim;
     protected bool jumpPressed;
     protected bool isGrounded;
 
@@ -31,13 +32,14 @@ public class PlayerBase : MonoBehaviour
     {
         //getting rigidbody2d component attached to gameobjs
         rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
     }
 
     protected virtual void Update()
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
 
-        if (Input.GetKeyDown(jumpKey))
+        if (Input.GetKeyDown(jumpKey) && isGrounded)
         {
             OnJumpPressed();
         }
@@ -65,19 +67,22 @@ public class PlayerBase : MonoBehaviour
         
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
 
+        /*
         if (jumpPressed)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpForce);
             jumpPressed = false;
         }
+        */
+        anim.SetBool("walk", Input.GetKey(leftKey) || Input.GetKey(rightKey));
+        anim.SetBool("grounded", isGrounded);
     }
 
     protected virtual void OnJumpPressed()
     {
-        if (isGrounded)
-        {
-            jumpPressed = true;
-        }
+        //if (isGrounded){ jumpPressed = true; }
+        rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpForce);
+        isGrounded = false;
     }
 
     protected virtual void OnInteractPressed()

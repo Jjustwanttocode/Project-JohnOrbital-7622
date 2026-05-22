@@ -5,6 +5,8 @@ public class Amber : PlayerBase
     [Header("Interact")]
     public float interactRange = 1f;
     public Myst myst;
+    [SerializeField] public KeyCode temp;
+    private bool steam = false;
 
     protected override void OnInteractPressed()
     {
@@ -23,6 +25,16 @@ public class Amber : PlayerBase
                 myst.ActivateSteam();
                 return;
             }
+        }
+    }
+    protected override void Update()
+    {
+        base.Update();
+
+        if (Input.GetKeyDown(temp))
+        {
+            steam = !steam;
+            anim.SetBool("steam", steam);
         }
     }
 }
