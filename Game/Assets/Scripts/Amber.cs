@@ -5,8 +5,8 @@ public class Amber : PlayerBase
     [Header("Interact")]
     public float interactRange = 1f;
     public Myst myst;
-    [SerializeField] public KeyCode temp;
-    private bool steam = false;
+    [SerializeField] private KeyCode activate;
+    [SerializeField] private GameObject fireHitbox;
 
     protected override void OnInteractPressed()
     {
@@ -30,11 +30,15 @@ public class Amber : PlayerBase
     protected override void Update()
     {
         base.Update();
-
-        if (Input.GetKeyDown(temp))
+        anim.SetBool("fire", Input.GetKey(activate));
+        if (Input.GetKeyDown(activate))
         {
-            steam = !steam;
-            anim.SetBool("steam", steam);
+            fireHitbox.SetActive(true);
+        }
+
+        if (Input.GetKeyUp(activate))
+        {
+            fireHitbox.SetActive(false);
         }
     }
 }

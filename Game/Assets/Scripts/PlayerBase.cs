@@ -6,8 +6,8 @@ public class PlayerBase : MonoBehaviour
     [Header("Movement")]
     public float moveSpeed = 5f;
     public float jumpForce = 5f;
-    private Vector3 faceLeft = new Vector3(-5f, 5f, 5f);
-    private Vector3 faceRight = new Vector3(5f, 5f, 5f);
+    private Vector3 faceLeft = new Vector3(-4f, 4f, 4f);
+    private Vector3 faceRight = new Vector3(4f, 4f, 4f);
 
     //keycodes for two player
     [Header("Input")]
@@ -19,7 +19,7 @@ public class PlayerBase : MonoBehaviour
     [Header("Ground Check")]
     //groundcheck variables
     public Transform groundCheck;
-    public float groundCheckRadius = 0.1f;
+    public float groundCheckRadius = 0.1f;  
     //tells unity what layer counts as ground
     public LayerMask groundLayer;
 

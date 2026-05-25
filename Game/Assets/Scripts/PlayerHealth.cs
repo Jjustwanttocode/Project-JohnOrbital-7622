@@ -58,7 +58,7 @@ public class PlayerHealth : MonoBehaviour
         transform.position = spawnPoint;
 
         //im gonna force them to look right upon respawn
-        transform.localScale = new Vector3(5f, 5f, 5f);
+        transform.localScale = new Vector3(4f, 4f, 4f);
         rb.linearVelocity = Vector2.zero;
 
         spriteRenderer.enabled = true;

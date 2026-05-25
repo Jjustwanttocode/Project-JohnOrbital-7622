@@ -4,8 +4,11 @@ public class Myst : PlayerBase
 {
     [Header("Steam Settings")]
     public float steamDuration = 3.3f;
-    public float floatGravityScale = -0.4f;
+    public float floatGravityScale = 0f;
     public float brakeForce = 4f;
+    public KeyCode test;
+    public KeyCode moveDown;
+    public float steamSpeed;
 
     private float defaultGravityScale;
     private bool isSteam = false;
@@ -27,17 +30,38 @@ public class Myst : PlayerBase
             {
                 RevertToNormal();
             }
+
+            float moveInput = 0f;
+            if (Input.GetKey(moveDown))
+            {
+                moveInput = -1f;
+            }
+            rb.linearVelocity = new Vector2(rb.linearVelocityX, steamSpeed * moveInput);
+
+            if (Input.GetKey(base.jumpKey))
+            {
+                moveInput = 1f;
+            }
+            rb.linearVelocity = new Vector2(rb.linearVelocityX, steamSpeed * moveInput);
+
+        }
+        if (Input.GetKeyDown(test))
+        {
+            ActivateSteam();
         }
     }
+
     public void ActivateSteam()
     {
         isSteam = true;
+        anim.SetBool("steam", isSteam);
         steamTimer = steamDuration;
         rb.gravityScale = floatGravityScale;
     }
     private void RevertToNormal()
     {
         isSteam = false;
+        anim.SetBool("steam", isSteam);
         steamTimer = 0f;
         rb.gravityScale = defaultGravityScale;
     }
