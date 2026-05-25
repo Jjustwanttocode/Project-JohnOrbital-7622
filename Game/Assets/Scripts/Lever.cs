@@ -8,6 +8,7 @@ public class Lever : MonoBehaviour
     public void OnInteract()
     {
         isActivated = !isActivated;
+        Debug.Log($"[Lever] Toggled and isActivated = {isActivated}");
         foreach (var t in targets)
         {
             if (t != null)

@@ -57,6 +57,7 @@ public class Myst : PlayerBase
         anim.SetBool("steam", isSteam);
         steamTimer = steamDuration;
         rb.gravityScale = floatGravityScale;
+        Debug.Log($"[Myst] Steam activated. Timer start at {steamTimer} secs");
     }
     private void RevertToNormal()
     {
@@ -64,6 +65,7 @@ public class Myst : PlayerBase
         anim.SetBool("steam", isSteam);
         steamTimer = 0f;
         rb.gravityScale = defaultGravityScale;
+        Debug.Log("[Myst] Revert back to solid normal");
     }
 
     protected override void OnJumpPressed()

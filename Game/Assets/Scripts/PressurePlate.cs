@@ -24,6 +24,7 @@ public class PressurePlate : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playersOnPP++;
+            Debug.Log($"[PressurePlate] Player entered plate, {playersOnPP} player(s) on plate");
             if (playersOnPP == 1)
             {
                 NotifyTargets(true);
@@ -36,6 +37,7 @@ public class PressurePlate : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playersOnPP--;
+            Debug.Log($"[PressurePlate] Player left plate, {playersOnPP} player(s) on plate");
             if (playersOnPP == 0)
             {
                 NotifyTargets(false);

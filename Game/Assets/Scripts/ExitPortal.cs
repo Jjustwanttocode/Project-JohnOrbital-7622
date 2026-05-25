@@ -20,10 +20,11 @@ public class ExitPortal : MonoBehaviour
 
         if (!LevelManager.Instance.AreAllPlayersAlive()) 
         {
-            Debug.Log("Both players need to be alive!");
+            Debug.Log("[ExitPortal] Cannot transition, Both players need to be alive!");
             return;
         }
 
+        Debug.Log("[ExitPortal] Both players alive, starting transition...");
         StartCoroutine(FadeAndLoadScene());
     }
     

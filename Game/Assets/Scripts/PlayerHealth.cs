@@ -10,13 +10,13 @@ public class PlayerHealth : MonoBehaviour
     } = false;
 
     private SpriteRenderer spriteRenderer;
-    private Collider2D playerColldier;
+    private Collider2D playerCollider;
     private Rigidbody2D rb;
 
     public void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
-        playerColldier = GetComponent<Collider2D>();
+        playerCollider = GetComponent<Collider2D>();
         rb = GetComponent<Rigidbody2D>();
     }
 
@@ -27,6 +27,7 @@ public class PlayerHealth : MonoBehaviour
         {
             return;
         }
+        Debug.Log("[PlayerHealth] player has died.");
         StartCoroutine(DeathSequence());
     }
 
@@ -37,7 +38,7 @@ public class PlayerHealth : MonoBehaviour
         yield return new WaitForSeconds(0.4f);
 
         spriteRenderer.enabled = false;
-        playerColldier.enabled = false;
+        playerCollider.enabled = false;
         rb.simulated = false;
 
         if (LevelManager.Instance == null)
@@ -62,7 +63,8 @@ public class PlayerHealth : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
 
         spriteRenderer.enabled = true;
-        playerColldier.enabled = true;
+        playerCollider.enabled = true;
         rb.simulated = true;
+        Debug.Log($"[PlayerHealth] Player respawned at {spawnPoint}");
     }
 }

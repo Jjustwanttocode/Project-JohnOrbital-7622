@@ -43,24 +43,29 @@ public class LevelManager : MonoBehaviour
         if (activated)
         {
             activationCounts[target]++;
+            //added testing
+            Debug.Log($"[LevelManager] {target} activated - Count Now {activationCounts[target]}");
 
             if (activationCounts[target] == 1)
             {
                 if (target != null)
                 {
                     target.OnTurnOn();
+                    Debug.Log($"[LevelManager] {target} turned on");
                 }
             }
         } 
         else
         {
             activationCounts[target] = Mathf.Max(0, activationCounts[target] - 1);
+            Debug.Log($"[LevelManager] {target} deactivated - Count Now {activationCounts[target]}");
 
             if (activationCounts[target] == 0)
             {
                 if (target != null)
                 {
                     target.OnTurnOff();
+                    Debug.Log($"[LevelManager] {target} turned off");
                 }    
             }
         }
@@ -73,6 +78,7 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
+        Debug.Log("[LevelManager] Player died, starting respawn sequence...");
         isGameOver = true;
         StartCoroutine(RespawnSequence());
     }
@@ -81,7 +87,7 @@ public class LevelManager : MonoBehaviour
     {
         // wait for death animation + respawn delay
         yield return new WaitForSeconds(0.4f + 1.0f);
-
+        Debug.Log("[LevelManager] Respawning players");
         Vector3 spawnPos = spawnPoints[currentCheckpointIndex].position;
 
         StartCoroutine(player1HP.Respawn(spawnPos - new Vector3(0.1f, 0f, 0f)));
