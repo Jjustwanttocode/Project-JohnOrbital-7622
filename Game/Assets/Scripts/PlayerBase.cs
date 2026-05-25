@@ -87,7 +87,7 @@ public class PlayerBase : MonoBehaviour
 
     protected virtual void OnInteractPressed()
     {
-        Collider2D hit = Physics2D.OverlapCircle(transform.position, 0.5f, LayerMask.GetMask("Interactable"));
+        Collider2D hit = Physics2D.OverlapCircle(transform.position, 1.0f, LayerMask.GetMask("Interactable"));
         if (hit != null)
         {
             Lever lever = hit.GetComponent<Lever>();
