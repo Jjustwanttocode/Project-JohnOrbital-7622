@@ -43,7 +43,7 @@ public class PlayerHealth : MonoBehaviour
 
         if (LevelManager.Instance == null)
         {
-            Debug.LogWarning("LevelManager missing from scene!");
+            Debug.LogWarning("[PlayerHealth] LevelManager missing from scene!");
             yield break;
         }
 
