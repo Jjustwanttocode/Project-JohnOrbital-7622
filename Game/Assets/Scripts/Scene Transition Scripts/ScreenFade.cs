@@ -17,13 +17,13 @@ public class ScreenFade : MonoBehaviour
     {
         float elapsedTime = 0f;
         Color c = fadeImage.color;
-        c.a = 1.0f;
+        c.a = 0f;
         fadeImage.color = c;
 
         while (elapsedTime < fadeDuration)
         {
             elapsedTime += Time.deltaTime;
-            c.a = 1.0f - Mathf.Clamp01(elapsedTime / fadeDuration);
+            c.a = Mathf.Clamp01(elapsedTime / fadeDuration);
             fadeImage.color = c;
             yield return null;
         }
