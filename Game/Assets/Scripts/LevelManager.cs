@@ -17,7 +17,7 @@ public class LevelManager : MonoBehaviour
 
     [Header("Spawn Points")]
     public Transform[] spawnPoints;
-    private int currentCheckpointIndex = 0;
+    public int currentCheckpointIndex = 0;
 
     private bool isGameOver = false;
 

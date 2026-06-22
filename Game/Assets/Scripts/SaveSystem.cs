@@ -58,6 +58,102 @@ public class SaveSystem : MonoBehaviour
             return;
         }
 
-        
+        using (var connection = new SqliteConnection(dbPath))
+        {
+            connection.Open();
+            using (var command = connection.CreateCommand())
+            {
+                //took advice from claude because i cannot do databases yet.
+                command.CommandText = @"
+                    INSERT OR REPLACE INTO saves (slot, scene_name, checkpoint, save_time)
+                    VALUES (@slot, @scene, @checkpoint, @time);
+                ";
+                command.Parameters.AddWithValue("@slot", slot);
+                command.Parameters.AddWithValue("@scene", sceneName);
+                command.Parameters.AddWithValue("@checkpoint", checkpointIndex);
+                command.Parameters.AddWithValue("@time", System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                command.ExecuteNonQuery();
+            }
+        }
+        Debug.Log("[SaveSystem] Save Slot used");
     }
+
+    //fix this use a parent class, both Load Saves and getAllSaves have similar behavior e.g. opening the connection
+    //pulling the data reuesting and pushing a command. Delete also.
+    public SaveData Load(int slot)
+    {
+        using (var connection = new SqliteConnection(dbPath))
+        {
+            connection.Open();
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "SELECT * FROM saves WHERE slot = @slot;";
+                command.Parameters.AddWithValue("@slot", slot);
+
+                using (IDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return new SaveData 
+                        {
+                            slot = reader.GetInt32(0),
+                            sceneName = reader.GetString(1),
+                            checkpoint = reader.GetInt32(2),
+                            saveTime = reader.GetString(3)
+                        };
+                    }
+                }
+            }
+        }
+        Debug.Log("[SaveSystem] No Save found");
+        return null;
+    }
+
+    public SaveData[] getAllSaves()
+    {
+        SaveData[] saves = new SaveData[maxSaves];
+
+        using(var connection = new SqliteConnection(dbPath))
+        {
+            connection.Open();
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "SELECT * FROM saves ORDER BY slot;";
+
+                using (IDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        int slot = reader.GetInt32(0) - 1;
+                        saves[slot] = new SaveData
+                        {
+                            slot = reader.GetInt32(0),
+                            sceneName = reader.GetString(1),
+                            checkpoint = reader.GetInt32(2),
+                            saveTime = reader.GetString(3)
+                        };
+                    }
+                }
+            }
+        }
+        return saves;
+    }
+
+    public void deleteSave(int slot)
+    {
+        using (var connection = new SqliteConnection(dbPath))
+        {
+            connection.Open();
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "DELETE FROM saves WHERE slot = @slot;";
+                command.Parameters.AddWithValue("@slot", slot);
+                command.ExecuteNonQuery();
+            }
+        }
+
+        Debug.Log("[SaveSystem] Deleted Save");
+    }
+
 }
+
