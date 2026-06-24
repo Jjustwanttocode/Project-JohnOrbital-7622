@@ -4,21 +4,27 @@ public class Door : MonoBehaviour, IToggleable
 {
     private Collider2D doorCollider;
     private SpriteRenderer spriteRenderer;
+    public bool isActivated;
     void Start()
     {
         doorCollider = GetComponent<Collider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+
+        doorCollider.enabled = isActivated;
+        spriteRenderer.enabled = isActivated;
     }
     
     public void OnTurnOn()
     {
-        doorCollider.enabled = false;
-        spriteRenderer.enabled = false;
+        isActivated = !isActivated;
+        doorCollider.enabled = isActivated;
+        spriteRenderer.enabled = isActivated;
     }
 
     public void OnTurnOff()
     {
-        doorCollider.enabled = true;
-        spriteRenderer.enabled = true;
+        isActivated = !isActivated;
+        doorCollider.enabled = isActivated;
+        spriteRenderer.enabled = isActivated;
     }
 }
