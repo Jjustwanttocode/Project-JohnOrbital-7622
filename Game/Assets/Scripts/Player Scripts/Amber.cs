@@ -7,6 +7,15 @@ public class Amber : PlayerBase
     public Myst myst;
     [SerializeField] private KeyCode activate;
     [SerializeField] private GameObject fireHitbox;
+    private bool isPushing = false;
+    private float currenSpeed;
+    private Boulder currenBoulder;
+
+    protected override void Start()
+    {
+        base.Start();
+        currenSpeed = base.moveSpeed;
+    }
 
     protected override void OnInteractPressed()
     {
@@ -41,4 +50,74 @@ public class Amber : PlayerBase
             fireHitbox.SetActive(false);
         }
     }
+
+    protected override void FixedUpdate()
+    {
+        base.moveSpeed = isPushing ? 1f : currenSpeed;
+        base.FixedUpdate();
+    }
+
+    //Boulder pushing logic: Amber's script detects and pushes and Boulder just has its ownn move method
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Boulder"))
+        {
+            isPushing = true;
+            currenBoulder = collision.gameObject.GetComponent<Boulder>();
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Boulder"))
+        {
+            isPushing = false;
+            
+            if (currenBoulder != null)
+            {
+                currenBoulder.StopPush();
+            }
+            currenBoulder = null;
+        }
+    }
+    
+    //to ensue Amber doesn't move slowly on top of the boulder
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (!collision.gameObject.CompareTag("Boulder")) return;
+
+        Boulder boulder = collision.gameObject.GetComponent<Boulder>();
+
+        bool pushing = false;
+        float pushSpeed = 0f;
+
+        foreach (ContactPoint2D contact in collision.contacts)
+        {
+            if (contact.normal.x < -0.5f && Input.GetKey(rightKey))
+            {
+                pushing = true;
+                pushSpeed = base.moveSpeed;
+                break;
+            }
+
+            if (contact.normal.x > 0.5f && Input.GetKey(leftKey))
+            {
+                pushing = true;
+                pushSpeed = -base.moveSpeed;
+                break;
+            }
+        }
+
+        isPushing = pushing;
+
+        if (pushing)
+        {
+            boulder.Push(pushSpeed);
+        }
+        else
+        {
+            boulder.StopPush();
+        }
+    }
+    
 }

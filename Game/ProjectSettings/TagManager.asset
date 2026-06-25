@@ -5,18 +5,19 @@ TagManager:
   serializedVersion: 3
   tags:
   - Ground
+  - Boulder
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Amber
   - Water
   - UI
   - Ground
   - Interactable
-  - 
-  - 
-  - 
+  - Myst
+  - Boulder
+  - Myst_blocker
   - 
   - 
   - 

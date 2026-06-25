@@ -458,7 +458,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Now interact with this to finish the level!
+  m_text: Now interact with this using <color="lightblue">(Placeholder)</color> to
+    finish the level!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2239,7 +2240,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press space/up arrow to jump
+  m_text: Press </color><color="red">w</color> / <color="lightblue">up arrow </color>to
+    jump.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2556,11 +2558,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Amber can clear this gap while Myst cannot
+  m_text: '<color="red">Amber</color> can clear this gap while <color="lightblue">Myst</color>
+    cannot.
 
 
-    Use (placeholder) to
-    interact with the lever'
+    Use <color="red">(Placeholder) </color>to interact with the lever.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3269,8 +3271,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1287.22, y: -717}
-  m_SizeDelta: {x: 9.4348, y: 1.5233}
+  m_AnchoredPosition: {x: -1287.1443, y: -717}
+  m_SizeDelta: {x: 9.5862, y: 1.5233}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &708629051
 MonoBehaviour:
@@ -3304,7 +3306,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Move with A and D / Left and Right arrows
+  m_text: 'Move with <color="red">A and D </color>/ <color="lightblue">Left and Right
+    arrows</color>.
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -15399,11 +15404,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Amber can turn Myst into steam, who can then float upwards
+  m_text: '<color="red">Amber</color> can turn <color="lightblue">Myst</color> into
+    steam, who can then float upwards.
 
 
-    Press
-    (placeholder) to throw some fire!'
+    Press <color="red">(placeholder)</color>
+    to throw some fire!'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
