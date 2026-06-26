@@ -55,6 +55,7 @@ public class Amber : PlayerBase
     {
         base.moveSpeed = isPushing ? 1f : currenSpeed;
         base.FixedUpdate();
+        anim.SetBool("push", isPushing);
     }
 
     //Boulder pushing logic: Amber's script detects and pushes and Boulder just has its ownn move method

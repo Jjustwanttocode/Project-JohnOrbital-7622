@@ -21,7 +21,7 @@ public class PressurePlate : MonoBehaviour
     }
     public void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.CompareTag("Boulder"))
         {
             playersOnPP++;
             Debug.Log($"[PressurePlate] Player entered plate, {playersOnPP} player(s) on plate");
@@ -34,7 +34,7 @@ public class PressurePlate : MonoBehaviour
 
     public void OnTriggerExit2D(Collider2D other)
     { 
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.CompareTag("Boulder"))
         {
             playersOnPP--;
             Debug.Log($"[PressurePlate] Player left plate, {playersOnPP} player(s) on plate");
