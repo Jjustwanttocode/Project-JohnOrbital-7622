@@ -669,7 +669,7 @@ MonoBehaviour:
     m_Bits: 576
   interactRange: 1
   myst: {fileID: 368253035}
-  activate: 46
+  activate: 102
   fireHitbox: {fileID: 971092080}
 --- !u!95 &315769085
 Animator:
@@ -1045,7 +1045,7 @@ MonoBehaviour:
   leftKey: 276
   rightKey: 275
   jumpKey: 273
-  interactKey: 44
+  interactKey: 46
   groundCheck: {fileID: 499342503}
   groundCheckRadius: 0.1
   groundLayer:
@@ -1054,7 +1054,7 @@ MonoBehaviour:
   steamDuration: 3.3
   floatGravityScale: -0.4
   brakeForce: 4
-  test: 102
+  test: 108
   moveDown: 274
   steamSpeed: 5
 --- !u!4 &368253036

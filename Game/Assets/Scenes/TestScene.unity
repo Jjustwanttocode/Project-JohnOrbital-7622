@@ -458,8 +458,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Now interact with this using <color="lightblue">(Placeholder)</color> to
-    finish the level!
+  m_text: Now interact with this using <color="lightblue">.</color> to finish the
+    level!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1287,7 +1287,7 @@ MonoBehaviour:
   leftKey: 276
   rightKey: 275
   jumpKey: 273
-  interactKey: 44
+  interactKey: 46
   groundCheck: {fileID: 1810820713}
   groundCheckRadius: 0.1
   groundLayer:
@@ -1296,7 +1296,7 @@ MonoBehaviour:
   steamDuration: 3.3
   floatGravityScale: -0.4
   brakeForce: 4
-  test: 102
+  test: 108
   moveDown: 115
   steamSpeed: 5
 --- !u!1 &261273647
@@ -2562,7 +2562,7 @@ MonoBehaviour:
     cannot.
 
 
-    Use <color="red">(Placeholder) </color>to interact with the lever.'
+    Use <color="red">E</color> to interact with the lever.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4122,7 +4122,7 @@ MonoBehaviour:
     m_Bits: 64
   interactRange: 1
   myst: {fileID: 247239176}
-  activate: 46
+  activate: 102
   fireHitbox: {fileID: 1458094259}
 --- !u!1 &894037398
 GameObject:
@@ -15408,8 +15408,8 @@ MonoBehaviour:
     steam, who can then float upwards.
 
 
-    Press <color="red">(placeholder)</color>
-    to throw some fire!'
+    Press <color="red">F</color> to throw
+    some fire!'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
