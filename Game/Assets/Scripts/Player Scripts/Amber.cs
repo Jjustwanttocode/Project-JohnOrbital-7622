@@ -10,11 +10,14 @@ public class Amber : PlayerBase
     private bool isPushing = false;
     private float currenSpeed;
     private Boulder currenBoulder;
+    private AudioSource audioSource;
+    public AudioClip JumpSFX;
 
     protected override void Start()
     {
         base.Start();
         currenSpeed = base.moveSpeed;
+        audioSource = GetComponent<AudioSource>();
     }
 
     protected override void OnInteractPressed()
@@ -119,6 +122,12 @@ public class Amber : PlayerBase
         {
             boulder.StopPush();
         }
+    }
+    protected override void OnJumpPressed()
+    {
+        audioSource.pitch = 1f + Random.Range(-0.4f, -0.6f);
+        audioSource.PlayOneShot(JumpSFX);
+        base.OnJumpPressed();
     }
     
 }

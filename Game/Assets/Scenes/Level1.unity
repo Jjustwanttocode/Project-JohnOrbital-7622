@@ -771,8 +771,9 @@ MonoBehaviour:
   floatGravityScale: -0.4
   brakeForce: 4
   test: 108
-  moveDown: 115
+  moveDown: 274
   steamSpeed: 5
+  JumpSFX: {fileID: 0}
 --- !u!95 &237446742
 Animator:
   serializedVersion: 7
@@ -2677,6 +2678,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Lever
   targets:
   - {fileID: 2111467393}
+  SFX: {fileID: 0}
 --- !u!212 &880369550
 SpriteRenderer:
   serializedVersion: 2
@@ -3748,6 +3750,7 @@ MonoBehaviour:
   myst: {fileID: 237446741}
   activate: 102
   fireHitbox: {fileID: 833859578}
+  JumpSFX: {fileID: 8300000, guid: f4e7f255f8fad3c4d874bf83d2c40459, type: 3}
 --- !u!95 &1220954441
 Animator:
   serializedVersion: 7
@@ -4774,6 +4777,7 @@ MonoBehaviour:
   targets:
   - {fileID: 1154497482}
   - {fileID: 531675153}
+  SFX: {fileID: 0}
 --- !u!212 &1380025801
 SpriteRenderer:
   serializedVersion: 2
@@ -14329,6 +14333,7 @@ MonoBehaviour:
   targets:
   - {fileID: 1154497482}
   - {fileID: 531675153}
+  SFX: {fileID: 0}
 --- !u!212 &1939450495
 SpriteRenderer:
   serializedVersion: 2

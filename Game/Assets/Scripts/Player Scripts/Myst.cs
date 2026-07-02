@@ -13,11 +13,14 @@ public class Myst : PlayerBase
     private float defaultGravityScale;
     private bool isSteam = false;
     private float steamTimer = 0f;
+    private AudioSource audioSource;
+    public AudioClip JumpSFX;
 
     protected override void Start()
     {
         base.Start();
         defaultGravityScale = rb.gravityScale;
+        audioSource = GetComponent<AudioSource>();
     }
 
     protected override void Update()
@@ -76,6 +79,8 @@ public class Myst : PlayerBase
         }
         else
         {
+            audioSource.pitch = 1f + Random.Range(0.6f, 0.8f);
+            audioSource.PlayOneShot(JumpSFX);
             base.OnJumpPressed();
         }
 
