@@ -5,8 +5,9 @@ public class Amber : PlayerBase
     [Header("Interact")]
     public float interactRange = 1f;
     public Myst myst;
-    [SerializeField] private KeyCode activate;
-    [SerializeField] private GameObject fireHitbox;
+    [SerializeField] private KeyCode flame;
+    [SerializeField] private GameObject flamethrowerHitbox;
+    [SerializeField] private Flamethrower flamethrower;
     private bool isPushing = false;
     private float currenSpeed;
     private Boulder currenBoulder;
@@ -42,15 +43,17 @@ public class Amber : PlayerBase
     protected override void Update()
     {
         base.Update();
-        anim.SetBool("fire", Input.GetKey(activate));
-        if (Input.GetKeyDown(activate))
+        anim.SetBool("fire", Input.GetKey(flame));
+        if (Input.GetKeyDown(flame))
         {
-            fireHitbox.SetActive(true);
+            flamethrowerHitbox.SetActive(true);
+            flamethrower.startFlame();
         }
 
-        if (Input.GetKeyUp(activate))
+        if (Input.GetKeyUp(flame))
         {
-            fireHitbox.SetActive(false);
+            flamethrowerHitbox.SetActive(false);
+            flamethrower.stopFlame();
         }
     }
 

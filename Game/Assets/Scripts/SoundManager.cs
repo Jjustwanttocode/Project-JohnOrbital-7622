@@ -32,6 +32,7 @@ public class SoundManager : MonoBehaviour
     }
     public void PlaySound(AudioClip _sound)
     {
+        source.pitch = 1f;
         source.PlayOneShot(_sound);
     }
 }

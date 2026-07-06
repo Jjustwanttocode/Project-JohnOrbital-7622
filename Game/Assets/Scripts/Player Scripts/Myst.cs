@@ -15,6 +15,9 @@ public class Myst : PlayerBase
     private float steamTimer = 0f;
     private AudioSource audioSource;
     public AudioClip JumpSFX;
+    [SerializeField] private KeyCode spray;
+    [SerializeField] private Watersprout Watersprout;
+    [SerializeField] private GameObject WatersproutObject;
 
     protected override void Start()
     {
@@ -51,6 +54,18 @@ public class Myst : PlayerBase
         if (Input.GetKeyDown(test))
         {
             ActivateSteam();
+        }
+
+        anim.SetBool("WaterSprout", Input.GetKey(spray));
+        if (Input.GetKeyDown(spray) && isSteam == false)
+        {
+            WatersproutObject.SetActive(true);
+            Watersprout.startSpray();
+        }
+        if (Input.GetKeyUp(spray) || isSteam == true)
+        {
+            WatersproutObject.SetActive(false);
+            Watersprout.stopSpray(); 
         }
     }
 

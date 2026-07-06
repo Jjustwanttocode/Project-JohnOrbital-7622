@@ -10,6 +10,7 @@ public class ExitPortal : MonoBehaviour
     public ScreenFade sFade;
 
     private bool isChangingScene = false;
+    public AudioClip SFX;
 
     public void TryEnterPortal()
     {
@@ -25,6 +26,7 @@ public class ExitPortal : MonoBehaviour
         }
 
         Debug.Log("[ExitPortal] Both players alive, starting transition...");
+        SoundManager.instance.PlaySound(SFX);
         StartCoroutine(FadeAndLoadScene());
     }
     
@@ -44,7 +46,6 @@ public class ExitPortal : MonoBehaviour
             //thank you random individual online this by right shldnt run
             yield return new WaitForSeconds(0.5f);
         }
-
         SceneManager.LoadScene(nextScene);
     }
     

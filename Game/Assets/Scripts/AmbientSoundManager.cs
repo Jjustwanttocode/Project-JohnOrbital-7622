@@ -17,7 +17,7 @@ public class AmbientSoundManager : MonoBehaviour
     private AudioSource audioSource;
 
     private int previousIndex = -1;
-    int index;
+    private int index;
 
     void Start()
     {

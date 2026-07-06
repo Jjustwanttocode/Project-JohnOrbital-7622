@@ -27,6 +27,7 @@ public class PlayerBase : MonoBehaviour
     protected Animator anim;
     protected bool jumpPressed;
     protected bool isGrounded;
+    protected walkingSounds walkingSounds;
 
     protected virtual void Start()
     {
@@ -48,7 +49,8 @@ public class PlayerBase : MonoBehaviour
         {
             OnInteractPressed();
         }
-    }
+        
+    } 
 
     protected virtual void FixedUpdate()
     {
@@ -58,12 +60,11 @@ public class PlayerBase : MonoBehaviour
             moveInput = -1f;
             transform.localScale = faceLeft;
         }
-        
         if (Input.GetKey(rightKey))
         {
             moveInput = 1f;
             transform.localScale = faceRight;
-        }
+        }     
         
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
 

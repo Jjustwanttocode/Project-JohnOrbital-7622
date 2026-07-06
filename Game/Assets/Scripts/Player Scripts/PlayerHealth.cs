@@ -12,13 +12,13 @@ public class PlayerHealth : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Collider2D playerCollider;
     private Rigidbody2D rb;
+    public AudioClip SFX;
 
     public void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         playerCollider = GetComponent<Collider2D>();
         rb = GetComponent<Rigidbody2D>();
-
     }
 
     public void Die()
@@ -41,6 +41,7 @@ public class PlayerHealth : MonoBehaviour
         spriteRenderer.enabled = false;
         playerCollider.enabled = false;
         rb.simulated = false;
+        SoundManager.instance.PlaySound(SFX);
 
         if (LevelManager.Instance == null)
         {
