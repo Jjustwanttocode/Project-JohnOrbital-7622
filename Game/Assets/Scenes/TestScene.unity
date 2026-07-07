@@ -1170,7 +1170,6 @@ GameObject:
   - component: {fileID: 247239169}
   - component: {fileID: 247239176}
   - component: {fileID: 247239177}
-  - component: {fileID: 247239178}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1385,7 +1384,8 @@ MonoBehaviour:
   groundCheckRadius: 0.4
   groundLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 576
+  walkingSounds: {fileID: 960130193}
   steamDuration: 3.3
   floatGravityScale: -0.4
   brakeForce: 4
@@ -1493,25 +1493,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &247239178
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 247239168}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a307b07ecf2f03d4ca315bd2bd79f103, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  walkSounds:
-  - {fileID: 8300000, guid: dcce4c388edf8e7488534d1d33682599, type: 3}
-  - {fileID: 8300000, guid: ce0c1f6ea374f2d469dd188bbf3ddc73, type: 3}
-  - {fileID: 8300000, guid: fa8b31d7c162acc4ea0f825f3472e928, type: 3}
-  - {fileID: 8300000, guid: ed83721cbaa9ed24890cc94113bb7935, type: 3}
-  Delay: 1
-  volume: 1
 --- !u!1 &261273647
 GameObject:
   m_ObjectHideFlags: 0
@@ -4142,7 +4123,6 @@ GameObject:
   - component: {fileID: 889299263}
   - component: {fileID: 889299269}
   - component: {fileID: 889299270}
-  - component: {fileID: 889299271}
   m_Layer: 0
   m_Name: Player2
   m_TagString: Player
@@ -4356,7 +4336,8 @@ MonoBehaviour:
   groundCheckRadius: 0.4
   groundLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 576
+  walkingSounds: {fileID: 1450409900}
   interactRange: 1
   myst: {fileID: 247239176}
   flame: 102
@@ -4460,25 +4441,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &889299271
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 889299261}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a307b07ecf2f03d4ca315bd2bd79f103, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::walkingSounds
-  walkSounds:
-  - {fileID: 8300000, guid: dcce4c388edf8e7488534d1d33682599, type: 3}
-  - {fileID: 8300000, guid: ce0c1f6ea374f2d469dd188bbf3ddc73, type: 3}
-  - {fileID: 8300000, guid: fa8b31d7c162acc4ea0f825f3472e928, type: 3}
-  - {fileID: 8300000, guid: ed83721cbaa9ed24890cc94113bb7935, type: 3}
-  Delay: 1
-  volume: 0.5
 --- !u!1 &894037398
 GameObject:
   m_ObjectHideFlags: 0
@@ -4954,6 +4916,57 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 6
   m_TargetDisplay: 0
+--- !u!1 &960130192
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 960130194}
+  - component: {fileID: 960130193}
+  m_Layer: 0
+  m_Name: walkingSounds_Myst
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &960130193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960130192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a307b07ecf2f03d4ca315bd2bd79f103, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::walkingSounds
+  walkSounds:
+  - {fileID: 8300000, guid: dcce4c388edf8e7488534d1d33682599, type: 3}
+  - {fileID: 8300000, guid: ce0c1f6ea374f2d469dd188bbf3ddc73, type: 3}
+  - {fileID: 8300000, guid: fa8b31d7c162acc4ea0f825f3472e928, type: 3}
+  - {fileID: 8300000, guid: ed83721cbaa9ed24890cc94113bb7935, type: 3}
+  Delay: 0.5
+  volume: 0.5
+--- !u!4 &960130194
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960130192}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.4174, y: 3.29667, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &963969780
 GameObject:
   m_ObjectHideFlags: 0
@@ -6425,6 +6438,57 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 52.76109, y: 1.08274, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1450409899
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1450409901}
+  - component: {fileID: 1450409900}
+  m_Layer: 0
+  m_Name: walkingSounds_Amber
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1450409900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450409899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a307b07ecf2f03d4ca315bd2bd79f103, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::walkingSounds
+  walkSounds:
+  - {fileID: 8300000, guid: dcce4c388edf8e7488534d1d33682599, type: 3}
+  - {fileID: 8300000, guid: ce0c1f6ea374f2d469dd188bbf3ddc73, type: 3}
+  - {fileID: 8300000, guid: fa8b31d7c162acc4ea0f825f3472e928, type: 3}
+  - {fileID: 8300000, guid: ed83721cbaa9ed24890cc94113bb7935, type: 3}
+  Delay: 0.5
+  volume: 0.5
+--- !u!4 &1450409901
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450409899}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.4174, y: 3.29667, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13813,8 +13877,8 @@ Tilemap:
   - first: {x: 4, y: -2, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 4
-      m_TileSpriteIndex: 4
+      m_TileIndex: 3
+      m_TileSpriteIndex: 3
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -15402,10 +15466,10 @@ Tilemap:
     m_RefCount: 674
     m_Data: {fileID: 11400000, guid: 77c42358c81413447aef9e03e689b58f, type: 2}
   - serializedVersion: 2
-    m_RefCount: 64
+    m_RefCount: 65
     m_Data: {fileID: 11400000, guid: fdfd179a40e80ca4a807b59ceaa31b25, type: 2}
   - serializedVersion: 2
-    m_RefCount: 5
+    m_RefCount: 4
     m_Data: {fileID: 11400000, guid: ed47e8fa2d1e4e74e8af88cba9b6dbfd, type: 2}
   - serializedVersion: 2
     m_RefCount: 22
@@ -15427,10 +15491,10 @@ Tilemap:
     m_RefCount: 674
     m_Data: {fileID: -2658475963797995646, guid: e85c6e02fda4a004b84664f435ad4d73, type: 3}
   - serializedVersion: 2
-    m_RefCount: 64
+    m_RefCount: 65
     m_Data: {fileID: 4294643669078967044, guid: e85c6e02fda4a004b84664f435ad4d73, type: 3}
   - serializedVersion: 2
-    m_RefCount: 5
+    m_RefCount: 4
     m_Data: {fileID: 8598293912659149021, guid: e85c6e02fda4a004b84664f435ad4d73, type: 3}
   - serializedVersion: 2
     m_RefCount: 22
@@ -16365,6 +16429,10 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8692185645591458976, guid: a89d12dc3a425554482e58e5ff0609a9, type: 3}
+      propertyPath: SFX
+      value: 
+      objectReference: {fileID: 8300000, guid: a689aac7a06b03c48a21a9705f47e48f, type: 3}
+    - target: {fileID: 8692185645591458976, guid: a89d12dc3a425554482e58e5ff0609a9, type: 3}
       propertyPath: 'targets.Array.data[0]'
       value: 
       objectReference: {fileID: 466274131}
@@ -16995,6 +17063,10 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8692185645591458976, guid: a89d12dc3a425554482e58e5ff0609a9, type: 3}
+      propertyPath: SFX
+      value: 
+      objectReference: {fileID: 8300000, guid: a689aac7a06b03c48a21a9705f47e48f, type: 3}
+    - target: {fileID: 8692185645591458976, guid: a89d12dc3a425554482e58e5ff0609a9, type: 3}
       propertyPath: 'targets.Array.data[0]'
       value: 
       objectReference: {fileID: 466274131}
@@ -17019,6 +17091,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 5147555855375758819, guid: da317a9e6c2a8394b932c947d1c6215b, type: 3}
+      propertyPath: SFX
+      value: 
+      objectReference: {fileID: 8300000, guid: a44cea6f6e056f24e8647bfc117a1fbf, type: 3}
     - target: {fileID: 5147555855375758819, guid: da317a9e6c2a8394b932c947d1c6215b, type: 3}
       propertyPath: isActivated
       value: 1
@@ -17125,3 +17201,5 @@ SceneRoots:
   - {fileID: 478688859}
   - {fileID: 228961155}
   - {fileID: 1816518205}
+  - {fileID: 960130194}
+  - {fileID: 1450409901}

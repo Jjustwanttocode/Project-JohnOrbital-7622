@@ -100,4 +100,13 @@ public class Myst : PlayerBase
         }
 
     }
+
+    protected override void FixedUpdate()
+    {
+        if (isSteam)
+        {
+            base.isGrounded = false;
+        }
+        base.FixedUpdate();
+    }
 }

@@ -4,6 +4,7 @@ public class PressurePlate : MonoBehaviour
 {
     public MonoBehaviour[] targets;
     private int playersOnPP = 0;
+    public AudioClip SFX;
 
     void NotifyTargets(bool activated)
     {
@@ -25,6 +26,7 @@ public class PressurePlate : MonoBehaviour
         {
             playersOnPP++;
             Debug.Log($"[PressurePlate] Player entered plate, {playersOnPP} player(s) on plate");
+            SoundManager.instance.PlaySound(SFX, -0.2f, 0.2f);
             if (playersOnPP == 1)
             {
                 NotifyTargets(true);
@@ -38,6 +40,7 @@ public class PressurePlate : MonoBehaviour
         {
             playersOnPP--;
             Debug.Log($"[PressurePlate] Player left plate, {playersOnPP} player(s) on plate");
+            SoundManager.instance.PlaySound(SFX, -0.2f, 0.2f);
             if (playersOnPP == 0)
             {
                 NotifyTargets(false);

@@ -27,7 +27,7 @@ public class PlayerBase : MonoBehaviour
     protected Animator anim;
     protected bool jumpPressed;
     protected bool isGrounded;
-    protected walkingSounds walkingSounds;
+    public walkingSounds walkingSounds;
 
     protected virtual void Start()
     {
@@ -64,9 +64,18 @@ public class PlayerBase : MonoBehaviour
         {
             moveInput = 1f;
             transform.localScale = faceRight;
-        }     
+        }
         
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
+
+        if (moveInput != 0 && isGrounded)
+        {
+            walkingSounds.walkStart();
+        }
+        else 
+        {
+            walkingSounds.walkStop();
+        }
 
         /*
         if (jumpPressed)

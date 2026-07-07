@@ -30,6 +30,11 @@ public class SoundManager : MonoBehaviour
         source.pitch = 1f + Random.Range(range1, range2);
         source.PlayOneShot(_sound);
     }
+    public void PlaySound(AudioClip _sound, float vol)
+    {
+        source.pitch = 1f;
+        source.PlayOneShot(_sound, vol);
+    }
     public void PlaySound(AudioClip _sound)
     {
         source.pitch = 1f;

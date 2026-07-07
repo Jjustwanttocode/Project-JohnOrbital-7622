@@ -5,6 +5,8 @@ public class Door : MonoBehaviour, IToggleable
     private Collider2D doorCollider;
     private SpriteRenderer spriteRenderer;
     public bool isActivated;
+    public AudioClip SFX;
+
     void Start()
     {
         doorCollider = GetComponent<Collider2D>();
@@ -19,6 +21,7 @@ public class Door : MonoBehaviour, IToggleable
         isActivated = !isActivated;
         doorCollider.enabled = isActivated;
         spriteRenderer.enabled = isActivated;
+        SoundManager.instance.PlaySound(SFX, -0.2f, 0.2f);
     }
 
     public void OnTurnOff()
@@ -26,5 +29,6 @@ public class Door : MonoBehaviour, IToggleable
         isActivated = !isActivated;
         doorCollider.enabled = isActivated;
         spriteRenderer.enabled = isActivated;
+        SoundManager.instance.PlaySound(SFX, -0.2f, 0.2f);
     }
 }
