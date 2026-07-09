@@ -2,6 +2,7 @@ using UnityEngine;
 using Mono.Data.Sqlite;
 using System.Data;
 using System.IO;
+using System.Collections.Generic;
 public class SaveSystem : MonoBehaviour
 {
     public static SaveSystem Instance {
@@ -45,11 +46,89 @@ public class SaveSystem : MonoBehaviour
                 ";
                 command.ExecuteNonQuery();
             }
+        
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = @"
+                    CREATE TABLE IF NOT EXISTS progress (
+                        level_name  TEXT PRIMARY KEY,
+                        is_cleared  INTEGER NOT NULL DEFAULT 0
+                    );
+                ";
+                command.ExecuteNonQuery();
+            }
         }
+
         Debug.Log("[SaveSystem] Database initialised at: " + Application.persistentDataPath);
     }
 
+    public void MarkLevelCleared(string levelName)
+    {
+        using (var connection = new SqliteConnection(dbPath))
+        {
+            connection.Open();
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = @"
+                    INSERT OR REPLACE INTO progress (level_name, is_cleared)
+                    VALUES (@level, 1);
+                ";
+                command.Parameters.AddWithValue("@level", levelName);
+                command.ExecuteNonQuery();
+            }
+        }
+
+        Debug.Log($"[SaveSystem] Level Cleared: {levelName}!");
+    }
+
+    public bool IsLevelCleared(string levelName)
+    {
+        using (var connection = new SqliteConnection(dbPath))
+        {
+            connection.Open();
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "SELECT is_cleared FROM progress WHERE level_name = @level;";
+                command.Parameters.AddWithValue("@level", levelName);
+
+                using (IDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return reader.GetInt32(0) == 1;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public List<string> GetAllLevelsCleared()
+    {
+        List<string> cleared = new List<string>();
+
+        using (var connection = new SqliteConnection(dbPath))
+        {
+            connection.Open();
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "SELECT level_name FROM progress WHERE is_cleared = 1;";
+
+                using (IDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        cleared.Add(reader.GetString(0));
+                    }
+                }
+            }
+        }
+
+        return cleared;
+    }
+
     //since we have multiple saves need use slots
+    /*
     public void Save(int slot, string sceneName, int checkpointIndex)
     {
         if (slot < 1 || slot > maxSaves)
@@ -63,7 +142,6 @@ public class SaveSystem : MonoBehaviour
             connection.Open();
             using (var command = connection.CreateCommand())
             {
-                //took advice from claude because i cannot do databases yet.
                 command.CommandText = @"
                     INSERT OR REPLACE INTO saves (slot, scene_name, checkpoint, save_time)
                     VALUES (@slot, @scene, @checkpoint, @time);
@@ -154,6 +232,6 @@ public class SaveSystem : MonoBehaviour
 
         Debug.Log("[SaveSystem] Deleted Save");
     }
-
+    */
 }
 

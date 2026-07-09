@@ -35,7 +35,7 @@ public class PauseMenu : MainUI
         pausePanel.SetActive(false);
         Time.timeScale = 1f;
     }
-
+/*
     public void OnSavePressed()
     {
         if (SaveSystem.Instance == null)
@@ -52,4 +52,5 @@ public class PauseMenu : MainUI
         SaveSystem.Instance.Save(selectedSlot, currentScene, checkpoint);
         Debug.Log($"[PauseMenu] Game saved to slot {selectedSlot}");
     }
+*/
 }

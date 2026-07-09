@@ -25,6 +25,12 @@ public class ExitPortal : MonoBehaviour
             return;
         }
 
+        string currentLevel = SceneManager.GetActiveScene().name;
+        if (SaveSystem.Instance != null)
+        {
+            SaveSystem.Instance.MarkLevelCleared(currentLevel);
+        }
+        
         Debug.Log("[ExitPortal] Both players alive, starting transition...");
         SoundManager.instance.PlaySound(SFX);
         StartCoroutine(FadeAndLoadScene());

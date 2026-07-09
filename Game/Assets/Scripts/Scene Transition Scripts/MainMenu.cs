@@ -4,30 +4,18 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MainUI
 {
     public string firstTutorialScene = "TestScene";
-
+    [Header("Level Select")]
+    public GameObject levelSelectPanel;
+    public GameObject mainMenuPanel;
     public void OnStartPressed()
     {
         SceneManager.LoadScene(firstTutorialScene);
     }
 
-    public void OnLoadPressed(int slot)
+    public void OnLevelSelectPressed()
     {
-        if (SaveSystem.Instance == null)
-        {
-            Debug.Log("[MainMenu] SaveSystem missing");
-            return;
-        }
-
-        SaveData data = SaveSystem.Instance.Load(slot);
-
-        if (data == null)
-        {
-            Debug.Log("[MainMenu] No Save found in slot" + slot);
-            return;
-        }
-
-        SceneManager.LoadScene(data.sceneName);
-
+        mainMenuPanel.SetActive(false);
+        levelSelectPanel.SetActive(true);
     }
     public override void OnExitPressed()
     {
