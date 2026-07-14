@@ -11,7 +11,7 @@ public class SaveSystem : MonoBehaviour
     }
 
     private string dbPath;
-    private int maxSaves = 3;
+    //private int maxSaves = 3;
 
     void Awake()
     {

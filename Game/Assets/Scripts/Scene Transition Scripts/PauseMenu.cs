@@ -5,7 +5,7 @@ public class PauseMenu : MainUI
 {
     public GameObject pausePanel;
     private bool isPaused = false;
-    private int selectedSlot = 1;
+    //private int selectedSlot = 1;
 
     void Update()
     {

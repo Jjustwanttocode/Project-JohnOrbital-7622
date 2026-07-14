@@ -7,7 +7,7 @@ public class MovingPlatform : MonoBehaviour, IToggleable
     public Transform pointB;
     public float speed = 2.0f;
 
-    private bool isMoving = false;
+    [SerializeField] private bool isMoving = false;
     private Transform targetPoint;
     private Vector3 lastPosition;
 

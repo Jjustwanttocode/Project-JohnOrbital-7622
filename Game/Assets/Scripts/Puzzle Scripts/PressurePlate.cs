@@ -5,6 +5,14 @@ public class PressurePlate : MonoBehaviour
     public MonoBehaviour[] targets;
     private int playersOnPP = 0;
     public AudioClip SFX;
+    public Sprite activeSprite;
+    public Sprite deactivatedSprite;
+    private SpriteRenderer spriteRenderer;
+
+    void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
 
     void NotifyTargets(bool activated)
     {
@@ -27,6 +35,10 @@ public class PressurePlate : MonoBehaviour
             playersOnPP++;
             Debug.Log($"[PressurePlate] Player entered plate, {playersOnPP} player(s) on plate");
             SoundManager.instance.PlaySound(SFX, -0.2f, 0.2f);
+            if (activeSprite != null)
+            {
+                spriteRenderer.sprite = activeSprite;
+            }
             if (playersOnPP == 1)
             {
                 NotifyTargets(true);
@@ -41,6 +53,10 @@ public class PressurePlate : MonoBehaviour
             playersOnPP--;
             Debug.Log($"[PressurePlate] Player left plate, {playersOnPP} player(s) on plate");
             SoundManager.instance.PlaySound(SFX, -0.2f, 0.2f);
+            if (deactivatedSprite != null)
+            {
+                spriteRenderer.sprite = deactivatedSprite;
+            }
             if (playersOnPP == 0)
             {
                 NotifyTargets(false);

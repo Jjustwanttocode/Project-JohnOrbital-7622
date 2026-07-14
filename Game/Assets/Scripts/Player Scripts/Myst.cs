@@ -69,6 +69,11 @@ public class Myst : PlayerBase
         }
     }
 
+    public bool getSteam()
+    {
+        return isSteam;
+    }
+
     public void ActivateSteam()
     {
         isSteam = true;
