@@ -97,6 +97,11 @@ public class LevelManager : MonoBehaviour
 
     public void ActivateCheckpoints(int index)
     {
+        if (index < 0 || index >= spawnPoints.Length)
+        {
+            Debug.LogWarning($"[LevelManager] Checkpoint index {index} out of range (spawnPoints has {spawnPoints.Length} elements).");
+            return;
+        }
         if (index > currentCheckpointIndex)
         {
             currentCheckpointIndex = index;

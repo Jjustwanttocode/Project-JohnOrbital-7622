@@ -3,6 +3,11 @@ using System.Collections;
 
 public class MusicManager : MonoBehaviour
 {
+    public static MusicManager Instance
+    {
+        get;
+        private set;
+    }
     public AudioClip[] musicTracks;
 
     private AudioSource audioSource;
@@ -11,9 +16,20 @@ public class MusicManager : MonoBehaviour
     public float maxDelay = 15f;
     private int index;
 
+    //change this to singleton
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
         audioSource = GetComponent<AudioSource>();
+        LoadVolume();
     }
 
     void Start()
@@ -39,6 +55,33 @@ public class MusicManager : MonoBehaviour
             audioSource.Play();
 
             yield return new WaitWhile(() => audioSource.isPlaying);
+        }
+    }
+
+    public void SetMusicVolume(float volume)
+    {
+        audioSource.volume = volume;
+        PlayerPrefs.SetFloat("MusicVolume", volume);
+        PlayerPrefs.Save();
+    }
+
+    private void LoadVolume()
+    {
+        float saved = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        audioSource.volume = saved;
+    }
+
+    public void OnMusicVolumeChanged(float value)
+    {
+        Debug.Log("Slider moved: " + value);
+        if (MusicManager.Instance != null)
+        {
+            Debug.Log("MusicManager found, setting volume");
+            MusicManager.Instance.SetMusicVolume(value);
+        }
+        else
+        {
+            Debug.LogWarning("Music Manager is NULL");
         }
     }
 }

@@ -17,6 +17,11 @@ public class LevelSelect : MonoBehaviour
 
     public LevelEntry[] levels;
 
+    void Start()
+    {
+        RefreshButtons();
+    }
+
     void OnEnable()
     {
         RefreshButtons();
@@ -30,17 +35,16 @@ public class LevelSelect : MonoBehaviour
             return;
         }
 
-        foreach (var entry in levels)
+        for (int i = 0; i < levels.Length; i++)
         {
-            bool cleared = SaveSystem.Instance.IsLevelCleared(entry.levelName);
+            var entry = levels[i];
+            bool unlocked = i == 0 || SaveSystem.Instance.IsLevelCleared(levels[i - 1].levelName);
 
-            entry.button.interactable = cleared;
+            entry.button.interactable = unlocked;
 
-            //fade
-            var colors = entry.button.colors;
             Image img = entry.button.GetComponent<Image>();
             Color c = img.color;
-            c.a = cleared ? 1f : 0.3f;
+            c.a = unlocked ? 1f : 0.3f;
             img.color = c;
         }
     }

@@ -22,6 +22,7 @@ public class AmbientSoundManager : MonoBehaviour
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        audioSource.volume = PlayerPrefs.GetFloat("SFXVolume", 1f);
         StartCoroutine(PlayBirdCalls());
     }
 

@@ -7,6 +7,8 @@ public class Checkpoint : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        Debug.Log($"[Checkpoint] Trigger entered by: {other.name}, tag: {other.tag}");
+
         if (activated)
         {
             return;
