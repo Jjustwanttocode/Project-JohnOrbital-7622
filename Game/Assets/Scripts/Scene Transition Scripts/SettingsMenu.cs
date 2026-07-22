@@ -26,6 +26,7 @@ public class SettingsMenu : MonoBehaviour
 
     public void OnMusicVolumeChanged(float value)
     {
+        PlayerPrefs.SetFloat("MusicVolume", value);
         if (MusicManager.Instance != null)
         {
             MusicManager.Instance.SetMusicVolume(value);
@@ -50,4 +51,5 @@ public class SettingsMenu : MonoBehaviour
             previousMenu.SetActive(true);
         }
     }
+    
 }

@@ -11,7 +11,8 @@ public class SoundManager : MonoBehaviour
     {
         instance = this;
         source = GetComponent<AudioSource>();
-        source.volume = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        source.volume = PlayerPrefs.GetFloat("SFXVolume", 1f);
+
         /* this is to make this object persist through scene changes, supposed to be for a song that plays through the level
         but I thought of making one or a few songs instead.
         if(instance == null)

@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Ground
   - Boulder
+  - Fire
+  - Water
   layers:
   - Default
   - TransparentFX

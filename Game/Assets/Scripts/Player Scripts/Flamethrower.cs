@@ -37,5 +37,7 @@ public class Flamethrower : MonoBehaviour
         {
             steam.ActivateSteam();
         }
+        
     }
+
 }

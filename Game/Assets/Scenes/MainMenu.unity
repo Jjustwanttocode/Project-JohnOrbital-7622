@@ -223,10 +223,10 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 195226168}
-        m_TargetAssemblyTypeName: MusicManager, Assembly-CSharp
+      - m_Target: {fileID: 1156674637}
+        m_TargetAssemblyTypeName: SettingsMenu, Assembly-CSharp
         m_MethodName: OnMusicVolumeChanged
-        m_Mode: 4
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -424,7 +424,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02f8dff08e50eaa4a9b5b6b464829295, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
-  musicTracks: []
+  musicTracks:
+  - {fileID: 8300000, guid: 8adb4feb5f77e8545af6a9a9f799ef04, type: 3}
+  - {fileID: 8300000, guid: c1372e654b311f94ea450d99953f22ad, type: 3}
+  - {fileID: 8300000, guid: 2b4236991769247468e52393bb60849c, type: 3}
   minDelay: 5
   maxDelay: 15
 --- !u!82 &195226169

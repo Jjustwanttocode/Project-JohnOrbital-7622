@@ -19,6 +19,7 @@ public class MusicManager : MonoBehaviour
     //change this to singleton
     void Awake()
     {
+        
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -26,10 +27,12 @@ public class MusicManager : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        //DontDestroyOnLoad(gameObject);
+        
 
         audioSource = GetComponent<AudioSource>();
-        LoadVolume();
+        audioSource.volume = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        //LoadVolume();
     }
 
     void Start()
@@ -58,12 +61,15 @@ public class MusicManager : MonoBehaviour
         }
     }
 
+    
     public void SetMusicVolume(float volume)
     {
         audioSource.volume = volume;
-        PlayerPrefs.SetFloat("MusicVolume", volume);
-        PlayerPrefs.Save();
+        //PlayerPrefs.SetFloat("MusicVolume", volume);
+        //PlayerPrefs.Save();
     }
+
+    /*
 
     private void LoadVolume()
     {
@@ -84,4 +90,5 @@ public class MusicManager : MonoBehaviour
             Debug.LogWarning("Music Manager is NULL");
         }
     }
+    */
 }

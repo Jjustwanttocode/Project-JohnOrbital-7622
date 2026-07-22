@@ -34,7 +34,8 @@ public class PauseMenu : MainUI
         isPaused = false;
         pausePanel.SetActive(false);
         Time.timeScale = 1f;
-    }
+    }    
+
 /*
     public void OnSavePressed()
     {
