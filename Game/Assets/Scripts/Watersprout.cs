@@ -30,7 +30,7 @@ public class Watersprout : MonoBehaviour
         isSpraying = false;
         audioSource.Stop();
     }
-
+/*
     private void OnTriggerEnter2D(Collider2D other)
     {
         Amber brother = other.GetComponent<Amber>();
@@ -41,4 +41,5 @@ public class Watersprout : MonoBehaviour
             myst.ActivateSteam();
         }
     }
+    */
 }

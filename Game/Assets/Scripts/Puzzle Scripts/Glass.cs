@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public class Glass : MonoBehaviour
-{
+{   
     private bool fireTouching = false;
     private bool waterTouching = false;
     private float timer = 0f;
