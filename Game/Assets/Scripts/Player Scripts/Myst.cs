@@ -82,7 +82,7 @@ public class Myst : PlayerBase
         rb.gravityScale = floatGravityScale;
         Debug.Log($"[Myst] Steam activated. Timer start at {steamTimer} secs");
     }
-    private void RevertToNormal()
+    public void RevertToNormal()
     {
         isSteam = false;
         anim.SetBool("steam", isSteam);
