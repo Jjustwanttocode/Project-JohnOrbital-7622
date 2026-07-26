@@ -31,4 +31,4 @@ public class Tutorial_trigger : MonoBehaviour
             tutorialText.GetComponent<FadeText>().FadeOut();
         }
     }
-}
+} 
