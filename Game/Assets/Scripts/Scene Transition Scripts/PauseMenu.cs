@@ -6,6 +6,7 @@ public class PauseMenu : MainUI
     public GameObject pausePanel;
     private bool isPaused = false;
     //private int selectedSlot = 1;
+    public AudioClip SFX;
 
     void Update()
     {
@@ -26,6 +27,7 @@ public class PauseMenu : MainUI
     {
         isPaused = true;
         pausePanel.SetActive(true);
+        SoundManager.instance.PlaySound(SFX);
         Time.timeScale = 0f;
     }
 
@@ -33,6 +35,7 @@ public class PauseMenu : MainUI
     {
         isPaused = false;
         pausePanel.SetActive(false);
+        SoundManager.instance.PlaySound(SFX);
         Time.timeScale = 1f;
     }    
 

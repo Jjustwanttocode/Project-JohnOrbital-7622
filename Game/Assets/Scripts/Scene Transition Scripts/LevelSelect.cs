@@ -7,6 +7,7 @@ public class LevelSelect : MonoBehaviour
     [Header("Panels")]
     public GameObject levelSelectPanel;
     public GameObject mainMenuPanel;
+    public AudioClip SFX;
 
     [System.Serializable]
     public class LevelEntry
@@ -51,11 +52,13 @@ public class LevelSelect : MonoBehaviour
 
     public void OnLevelButtonPressed(string levelName)
     {
+        SoundManager.instance.PlaySound(SFX);
         SceneManager.LoadScene(levelName);
     }
 
     public void OnBackPressed()
     {
+        SoundManager.instance.PlaySound(SFX);
         levelSelectPanel.SetActive(false);
         mainMenuPanel.SetActive(true);
     }

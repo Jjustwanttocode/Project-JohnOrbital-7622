@@ -12,9 +12,11 @@ public class SettingsMenu : MonoBehaviour
     [Header("Volume Controls")]
     public Slider musicVolumeSlider;
     public Slider sfxVolumeSlider;
+    public AudioClip SFX;
 
     void OnEnable()
     {
+        SoundManager.instance.PlaySound(SFX);
         LoadCurrentVolumes();
     }
 
@@ -46,6 +48,7 @@ public class SettingsMenu : MonoBehaviour
     {
         PlayerPrefs.Save();
         settingsMenuObject.SetActive(false);
+        SoundManager.instance.PlaySound(SFX);
         if (previousMenu != null)
         {
             previousMenu.SetActive(true);
