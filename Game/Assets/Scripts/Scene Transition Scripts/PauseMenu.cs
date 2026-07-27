@@ -49,7 +49,7 @@ public class PauseMenu : MainUI
     {
         if (settingsPanel == null)
         {
-            Debug.LogWarning("[PauseMenu] Settings panel not assigned!");
+            Debug.LogWarning("[PauseMenu] Settings panel does not exist");
             return;
         }
 
@@ -58,7 +58,9 @@ public class PauseMenu : MainUI
 
         SettingsMenu sm = settingsPanel.GetComponent<SettingsMenu>();
         if (sm != null)
+        {
             sm.previousMenu = pausePanel;
+        }
     }
 
 /*
