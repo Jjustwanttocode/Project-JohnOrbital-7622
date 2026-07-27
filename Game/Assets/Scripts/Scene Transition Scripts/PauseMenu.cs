@@ -36,8 +36,30 @@ public class PauseMenu : MainUI
         isPaused = false;
         pausePanel.SetActive(false);
         SoundManager.instance.PlaySound(SFX);
+
+        if (settingsPanel != null && settingsPanel.activeSelf)
+        {
+            settingsPanel.SetActive(false);
+        }
+
         Time.timeScale = 1f;
     }    
+
+    public override void OnSettingPressed()
+    {
+        if (settingsPanel == null)
+        {
+            Debug.LogWarning("[PauseMenu] Settings panel not assigned!");
+            return;
+        }
+
+        pausePanel.SetActive(false);
+        settingsPanel.SetActive(true);
+
+        SettingsMenu sm = settingsPanel.GetComponent<SettingsMenu>();
+        if (sm != null)
+            sm.previousMenu = pausePanel;
+    }
 
 /*
     public void OnSavePressed()
