@@ -128,9 +128,16 @@ public class Amber : PlayerBase
     }
     protected override void OnJumpPressed()
     {
+        /*
         audioSource.pitch = 1f + Random.Range(-0.4f, -0.6f);
         audioSource.PlayOneShot(JumpSFX);
         base.OnJumpPressed();
+        */
+
+        SoundManager.instance.PlaySound(JumpSFX, -0.6f, -0.4f);
+        base.OnJumpPressed();
     }
+
+    
     
 }

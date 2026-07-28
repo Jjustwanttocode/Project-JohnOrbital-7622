@@ -99,10 +99,15 @@ public class Myst : PlayerBase
         }
         else
         {
+            /*
             audioSource.pitch = 1f + Random.Range(0.6f, 0.8f);
             audioSource.PlayOneShot(JumpSFX);
             base.OnJumpPressed();
-        }
+            */
+            
+            SoundManager.instance.PlaySound(JumpSFX, 0.6f, 0.8f);
+            base.OnJumpPressed();
+        } 
 
     }
 
