@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Amber : PlayerBase
+public class Amber : PlayerBase, IVolumeAdjustable
 {
     [Header("Interact")]
     public float interactRange = 1f;
@@ -19,6 +19,7 @@ public class Amber : PlayerBase
         base.Start();
         currenSpeed = base.moveSpeed;
         audioSource = GetComponent<AudioSource>();
+        audioSource.volume = PlayerPrefs.GetFloat("SFXVolume", 1f);
     }
 
     protected override void OnInteractPressed()
@@ -128,15 +129,18 @@ public class Amber : PlayerBase
     }
     protected override void OnJumpPressed()
     {
-        /*
+        
         audioSource.pitch = 1f + Random.Range(-0.4f, -0.6f);
         audioSource.PlayOneShot(JumpSFX);
         base.OnJumpPressed();
-        */
-
-        SoundManager.instance.PlaySound(JumpSFX, -0.6f, -0.4f);
-        base.OnJumpPressed();
+        
+        //SoundManager.instance.PlaySound(JumpSFX, -0.6f, -0.4f);
     }
+    public void setVolume(float value)
+    {
+        audioSource.volume = value;
+    }
+
 
     
     

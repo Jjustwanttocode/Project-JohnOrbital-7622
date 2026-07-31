@@ -1,7 +1,7 @@
 using UnityEngine;
 
-public class Flamethrower : MonoBehaviour
-{    public Myst myst;
+public class Flamethrower : MonoBehaviour, IVolumeAdjustable
+{   public Myst myst;
     public AudioClip SFX;
     private AudioSource audioSource;
     private bool isFlaming;
@@ -17,6 +17,7 @@ public class Flamethrower : MonoBehaviour
             return;
 
         isFlaming = true;
+        audioSource.volume = PlayerPrefs.GetFloat("SFXVolume", 1f);
         audioSource.PlayOneShot(SFX);
     }
 
@@ -37,7 +38,10 @@ public class Flamethrower : MonoBehaviour
         {
             steam.ActivateSteam();
         }
-        
+    }
+    public void setVolume(float value)
+    {
+        audioSource.volume = value;
     }
 
 }

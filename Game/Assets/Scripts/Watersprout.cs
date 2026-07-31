@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Watersprout : MonoBehaviour
+public class Watersprout : MonoBehaviour, IVolumeAdjustable
 {
     public Amber amber;
     public Myst myst;
@@ -19,6 +19,7 @@ public class Watersprout : MonoBehaviour
             return;
 
         isSpraying = true;
+        audioSource.volume = PlayerPrefs.GetFloat("SFXVolume", 1f);
         audioSource.PlayOneShot(SFX);
     }
 
@@ -29,6 +30,10 @@ public class Watersprout : MonoBehaviour
 
         isSpraying = false;
         audioSource.Stop();
+    }
+    public void setVolume(float value)
+    {
+        audioSource.volume = value;
     }
 /*
     private void OnTriggerEnter2D(Collider2D other)

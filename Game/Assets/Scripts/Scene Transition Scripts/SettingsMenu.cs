@@ -41,8 +41,22 @@ public class SettingsMenu : MonoBehaviour
         if (SoundManager.instance != null)
         {
             SoundManager.instance.SetVolume(value);
+            setVolume<Myst>(value);
+            setVolume<Amber>(value);
+            setVolume<Flamethrower>(value);
+            setVolume<Watersprout>(value);
         }
     }
+
+    private void setVolume<T>(float value) where T : MonoBehaviour, IVolumeAdjustable
+    {
+        foreach (T thing in FindObjectsOfType<T>())
+            {
+                thing.setVolume(value);
+            }   
+    }
+
+
 
     public void OnBackPressed()
     {

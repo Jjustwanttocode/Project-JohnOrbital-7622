@@ -47,4 +47,8 @@ public class SoundManager : MonoBehaviour
         source.pitch = 1f;
         source.PlayOneShot(_sound);
     }
+    public void Stop()
+    {
+        source.Stop();
+    }
 }

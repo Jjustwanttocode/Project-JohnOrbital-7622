@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Myst : PlayerBase
+public class Myst : PlayerBase, IVolumeAdjustable
 {
     [Header("Steam Settings")]
     public float steamDuration = 3.3f;
@@ -13,7 +13,7 @@ public class Myst : PlayerBase
     private float defaultGravityScale;
     private bool isSteam = false;
     private float steamTimer = 0f;
-    private AudioSource audioSource;
+    public AudioSource audioSource;
     public AudioClip JumpSFX;
     [SerializeField] private KeyCode spray;
     [SerializeField] private Watersprout Watersprout;
@@ -24,6 +24,7 @@ public class Myst : PlayerBase
         base.Start();
         defaultGravityScale = rb.gravityScale;
         audioSource = GetComponent<AudioSource>();
+        audioSource.volume = PlayerPrefs.GetFloat("SFXVolume", 1f);
     }
 
     protected override void Update()
@@ -74,6 +75,11 @@ public class Myst : PlayerBase
         return isSteam;
     }
 
+    public void setVolume(float value)
+    {
+        audioSource.volume = value;
+    }
+
     public void ActivateSteam()
     {
         isSteam = true;
@@ -99,14 +105,12 @@ public class Myst : PlayerBase
         }
         else
         {
-            /*
+            
             audioSource.pitch = 1f + Random.Range(0.6f, 0.8f);
             audioSource.PlayOneShot(JumpSFX);
             base.OnJumpPressed();
-            */
             
-            SoundManager.instance.PlaySound(JumpSFX, 0.6f, 0.8f);
-            base.OnJumpPressed();
+            //SoundManager.instance.PlaySound(JumpSFX, 0.6f, 0.8f);
         } 
 
     }
