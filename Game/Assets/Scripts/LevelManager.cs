@@ -19,6 +19,9 @@ public class LevelManager : MonoBehaviour
     public Transform[] spawnPoints;
     public int currentCheckpointIndex = 0;
 
+    [Header("Level Elements")]
+    public BossWall levelBoss;
+
     private bool isGameOver = false;
 
     private Dictionary<IToggleable, int> activationCounts = new Dictionary<IToggleable, int>();
@@ -92,6 +95,12 @@ public class LevelManager : MonoBehaviour
 
         StartCoroutine(player1HP.Respawn(spawnPos - new Vector3(0.1f, 0f, 0f)));
         StartCoroutine(player2HP.Respawn(spawnPos));
+
+        if (levelBoss != null)
+        {
+            levelBoss.ResetBoss();
+        }
+
         isGameOver = false;
     }
 
