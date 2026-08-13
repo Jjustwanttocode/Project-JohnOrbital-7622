@@ -20,9 +20,9 @@ public class BossWall : MonoBehaviour
         startPosition = transform.position;
 
         currentHealth = maxHealth;
-        weakPointScripts = GetComponentsInChildren<BossWeakPoint>();
+        weakPointScripts = GetComponentsInChildren<BossWeakPoint>(true);
 
-        foreach(var wp in weakPointScripts)
+        foreach (var wp in weakPointScripts)
         {
             wp.gameObject.SetActive(false);
             wp.OnHit += HandleWeakPointHit;
