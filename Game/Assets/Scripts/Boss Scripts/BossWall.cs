@@ -60,6 +60,11 @@ public class BossWall : MonoBehaviour
         {
             transform.position += Vector3.right * advanceSpeed * Time.deltaTime;
         }
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            RevealNextWeakPoint();
+        }
     }
 
     private void HandleWeakPointHit(BossWeakPoint hitPoint)
