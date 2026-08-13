@@ -102,6 +102,14 @@ public class LevelManager : MonoBehaviour
         }
 
         isGameOver = false;
+
+        BossTouchTrigger[] allTouchCircles = FindObjectsByType<BossTouchTrigger>(FindObjectsSortMode.None);
+        foreach (BossTouchTrigger circle in allTouchCircles)
+        {
+            circle.ResetTrigger();
+        }
+
+        isGameOver = false;
     }
 
     public void ActivateCheckpoints(int index)
