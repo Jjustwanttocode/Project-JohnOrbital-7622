@@ -17634,7 +17634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 198b239dbd700ef4aaf722d5f5e38be1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExitPortal
-  nextScene: Level5
+  nextScene: Cutscene2
   sFade: {fileID: 1804297528}
   SFX: {fileID: 8300000, guid: 156b98d40ebf61c42b0f878ba2416c3c, type: 3}
 --- !u!61 &187540072
@@ -29960,6 +29960,7 @@ MonoBehaviour:
   spawnPoints:
   - {fileID: 1060304033}
   currentCheckpointIndex: 0
+  levelBoss: {fileID: 0}
 --- !u!4 &1924785016
 Transform:
   m_ObjectHideFlags: 0
