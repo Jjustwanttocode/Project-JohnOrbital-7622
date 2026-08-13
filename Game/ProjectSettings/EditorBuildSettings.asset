@@ -38,5 +38,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Boss.unity
     guid: 7532d9326a7585846829d8fafa52ba28
+  - enabled: 1
+    path: Assets/Scenes/Cutscene1.unity
+    guid: 74d768f227a459242a527db055830fa9
+  - enabled: 1
+    path: Assets/Scenes/Cutscene2.unity
+    guid: 96ad89c638405c543b5386c39127af0f
+  - enabled: 1
+    path: Assets/Scenes/Cutscene3.unity
+    guid: 04889e0bc64bfc548810061d65af1f8c
+  - enabled: 1
+    path: Assets/Scenes/Cutscene4.unity
+    guid: 21c30f262331dbd4e84769361210f231
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
