@@ -10,6 +10,8 @@ public class BossWall : MonoBehaviour
     public int maxHealth = 3;
     private int currentHealth;
 
+    [Header("Exit Portal")]
+    public GameObject exitPortal;
     private BossState state = BossState.Advancing;
     private BossWeakPoint[] weakPointScripts;
     private int currentWeakPointIndex = 0;
@@ -18,6 +20,11 @@ public class BossWall : MonoBehaviour
     void Start()
     {
         startPosition = transform.position;
+
+        if (exitPortal != null)
+        {
+            exitPortal.SetActive(false);
+        }
 
         currentHealth = maxHealth;
         weakPointScripts = GetComponentsInChildren<BossWeakPoint>(true);
@@ -36,7 +43,12 @@ public class BossWall : MonoBehaviour
         currentWeakPointIndex = 0;
         state = BossState.Advancing;
 
-        foreach(var wp in weakPointScripts)
+        if (exitPortal != null)
+        {
+            exitPortal.SetActive(false);
+        }
+
+        foreach (var wp in weakPointScripts)
         {
             wp.gameObject.SetActive(false);
         }
@@ -96,6 +108,10 @@ public class BossWall : MonoBehaviour
     private void Defeat()
     {
         state = BossState.Defeated;
+        if (exitPortal != null)
+        {
+            exitPortal.SetActive(true);
+        }
         Debug.Log("Boss Defeated!");
         //Boss defeat anim here.
     }
